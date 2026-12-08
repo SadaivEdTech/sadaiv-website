@@ -1,0 +1,980 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sadaiv Education | Applied AI, NLP & STEM Innovation</title>
+  
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#ecfeff',
+              100: '#cffafe',
+              400: '#22d3ee',
+              500: '#06b6d4',
+              600: '#0891b2',
+              900: '#164e63',
+              950: '#083344',
+            }
+          },
+          animation: {
+            'glow-pulse': 'glow 4s ease-in-out infinite',
+            'float-slow': 'float 6s ease-in-out infinite',
+          },
+          keyframes: {
+            glow: {
+              '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
+              '50%': { opacity: '0.7', transform: 'scale(1.05)' },
+            },
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-8px)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    /* Custom subtle glassmorphism and scrollbar styles */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #020617; }
+    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #334155; }
+    .glass-card {
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .glass-card-hover {
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      border-color: rgba(34, 211, 238, 0.35);
+      box-shadow: 0 12px 30px -10px rgba(6, 182, 212, 0.18);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased relative overflow-x-hidden selection:bg-cyan-500 selection:text-slate-950">
+
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-gradient-to-b from-cyan-500/15 via-indigo-600/10 to-transparent rounded-full blur-3xl animate-glow-pulse"></div>
+    <div class="absolute top-[800px] -right-40 w-[600px] h-[600px] bg-indigo-500/10 rounded-full blur-[140px]"></div>
+    <div class="absolute bottom-40 -left-40 w-[600px] h-[600px] bg-teal-500/10 rounded-full blur-[140px]"></div>
+    <!-- Subtle Grid Overlay -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#1e293b12_1px,transparent_1px),linear-gradient(to_bottom,#1e293b12_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+  </div>
+
+  <aside class="relative z-30 bg-gradient-to-r from-slate-900 via-cyan-950/70 to-slate-900 border-b border-cyan-500/20 text-xs py-2 px-4 text-center text-slate-300 flex items-center justify-center gap-2">
+    <span class="inline-flex items-center justify-center w-4 h-4 rounded-full bg-cyan-500/20 text-cyan-400 text-[10px] font-bold font-mono">i</span>
+    <span>
+      Domain Advisory: <span class="font-mono text-cyan-300 font-medium">sadaiv.com</span> automatically forwards permanently (301) to our sovereign hub at <strong class="text-white font-semibold">sadaiv.ca</strong>
+    </span>
+  </aside>
+
+  <header class="sticky top-0 z-40 glass-card border-b border-slate-800/80 bg-slate-950/75 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="relative flex items-center justify-center w-11 h-11 rounded-xl bg-gradient-to-br from-cyan-400 via-teal-500 to-indigo-600 p-[1.5px] shadow-lg shadow-cyan-500/20 group-hover:shadow-cyan-400/40 transition-all">
+          <div class="w-full h-full bg-slate-950 rounded-[10px] flex items-center justify-center">
+            <span class="font-display font-extrabold text-xl bg-gradient-to-r from-cyan-400 to-teal-200 bg-clip-text text-transparent">S</span>
+          </div>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-bold text-xl tracking-tight text-white group-hover:text-cyan-300 transition-colors">Sadaiv</span>
+            <span class="text-xs font-mono font-semibold px-1.5 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/40 text-cyan-300">.CA</span>
+          </div>
+          <span class="text-[11px] font-medium tracking-wider uppercase text-slate-400"> Applied ML & AI Research, Consulting and Education </span>
+        </div>
+      </a>
+
+      <!-- Navigation Links & Status Trigger -->
+      <div class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-300">
+        <a href="#initiatives" class="hover:text-cyan-300 transition-colors">Specializations</a>
+        <a href="#sister-concerns" class="hover:text-cyan-300 transition-colors">STEM Division</a>
+        <a href="#pedagogy" class="hover:text-cyan-300 transition-colors">Research Pedagogy</a>
+        <a href="#booking" class="hover:text-cyan-300 transition-colors">Consultations</a>
+      </div>
+
+      <!-- Action Button & Interactive Live Badge -->
+      <div class="flex items-center gap-3">
+        <button onclick="toggleRevampModal(true)" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium bg-cyan-950/50 border border-cyan-500/30 text-cyan-300 hover:bg-cyan-900/50 transition cursor-pointer">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          <span class="hidden sm:inline">Platform Revamp</span> In Progress
+        </button>
+        <a href="#booking" class="hidden sm:inline-flex items-center justify-center px-4 py-2 rounded-xl text-xs font-semibold bg-gradient-to-r from-cyan-500 to-teal-400 hover:from-cyan-400 hover:to-teal-300 text-slate-950 shadow-md shadow-cyan-500/25 transition">
+          Schedule Meeting
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="relative z-10">
+    <section class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 md:pt-24 md:pb-28 text-center flex flex-col items-center">
+      
+      <!-- Phase Indicator -->
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-slate-700/80 bg-slate-900/90 text-slate-300 text-xs font-semibold tracking-wide uppercase mb-8 shadow-inner">
+        <span class="flex h-2 w-2 relative">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-cyan-400 opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-cyan-500"></span>
+        </span>
+        Executive Preview &bull; Lethbridge Innovation Hub
+      </div>
+
+      <!-- Hero Title -->
+      <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-white max-w-4xl leading-[1.12] mb-6">
+        Bridging foundational intelligence with <span class="bg-gradient-to-r from-cyan-400 via-teal-300 to-indigo-400 bg-clip-text text-transparent">applied AI innovation.</span>
+      </h1>
+
+      <!-- Teaser Subtitle -->
+      <p class="text-slate-300 text-base sm:text-xl max-w-3xl leading-relaxed mb-10 font-normal">
+        Sadaiv Education is actively re-architecting its flagship digital portal at <strong class="text-white font-semibold">sadaiv.ca</strong>. We specialize in Applied Machine Learning, AI R&amp;D research and consulting, AI Literacy and Adoption, Computational Linguistics for low-resource languages, regional grant funding acquisition, and integrated STEM education.
+      </p>
+
+      <!-- Quick Action CTAs -->
+      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto justify-center mb-16">
+        <a href="#booking" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-400 hover:from-cyan-400 hover:to-teal-300 text-slate-950 font-bold text-sm shadow-xl shadow-cyan-500/20 transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2">
+          <span>Book an R&amp;D Discovery Call</span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+        </a>
+        <a href="#initiatives" class="w-full sm:w-auto px-8 py-4 rounded-xl border border-slate-700 bg-slate-900/80 hover:bg-slate-800 text-slate-200 font-semibold text-sm transition-all hover:border-slate-500 flex items-center justify-center gap-2">
+          <span>Explore Strategic Focus Areas</span>
+          <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/></svg>
+        </a>
+      </div>
+
+      <!-- Quick Highlights Bar -->
+      <div class="w-full max-w-4xl grid grid-cols-2 md:grid-cols-4 gap-4 p-4 rounded-2xl glass-card border-slate-800 text-left">
+        <div class="p-3 border-r border-slate-800/80 last:border-none">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-cyan-400 font-semibold">Specialization</p>
+          <p class="text-sm font-bold text-white mt-1">NLP &amp; </p>
+          <p class="text-xs text-slate-400">Gurmukhi and Low-resourced languages</p>
+        </div>
+        <div class="p-3 border-r border-slate-800/80 last:border-none">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-teal-400 font-semibold">Grant R&amp;D</p>
+          <p class="text-sm font-bold text-white mt-1">Federal &amp; Regional</p>
+          <p class="text-xs text-slate-400">PrairiesCan &amp; IRAP</p>
+        </div>
+        <div class="p-3 border-r border-slate-800/80 last:border-none">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-indigo-400 font-semibold">Upskilling</p>
+          <p class="text-sm font-bold text-white mt-1">AI Literacy</p>
+          <p class="text-xs text-slate-400">Enterprise &amp; executive</p>
+        </div>
+        <div class="p-3">
+          <p class="text-[11px] font-mono uppercase tracking-wider text-amber-400 font-semibold">Foundations</p>
+          <p class="text-sm font-bold text-white mt-1">K-12 &amp; Early STEM</p>
+          <p class="text-xs text-slate-400">Cognitive &amp; robotics</p>
+        </div>
+      </div>
+
+    </section>
+
+    <section id="initiatives" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 border-t border-slate-900">
+      
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-14">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+            Operational Spectrum
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight">
+            Four pillars powering our applied research ecosystem.
+          </h2>
+        </div>
+        <p class="text-slate-400 text-sm max-w-md mt-4 md:mt-0 leading-relaxed">
+          From script tokenization in computational linguistics to regional AgTech and early childhood engineering frameworks.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+        <!-- Card 1: Applied ML & Computational Linguistics -->
+        <article class="glass-card glass-card-hover rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-cyan-500/10 rounded-full blur-2xl group-hover:bg-cyan-500/20 transition-all"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-300 font-mono font-bold text-lg">
+                01
+              </div>
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-cyan-950/60 border border-cyan-800/60 text-cyan-300">
+                Core Specialization
+              </span>
+            </div>
+            
+            <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-cyan-300 transition-colors">
+              Applied NLP, Computational Linguistics &amp; Low-Resourced Languages
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+              Specialized research and algorithmic engineering dedicated to under-resourced and non-Latinate languages. We focus our research on designing specialized tokenizers, text normalizers, morphological analyzers, and Small Language Models (SLMs).
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6 font-medium">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+               <strong>Gurmukhi Punjabi</strong> and related linguistic systems. Gurmukhi script computational syntax, lemmatization &amp; phonetic parsing
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Low-resource corpus curation, synthetic data generation &amp; SLM tuning
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                Responsible AI governance, mitigation of algorithmic cultural bias
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-cyan-300">NLP Engineering</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-cyan-300">Gurmukhi Tech</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-cyan-300">Responsible AI</span>
+          </div>
+        </article>
+
+        <!-- Card 2: Research Projects & Grant Development -->
+        <article class="glass-card glass-card-hover rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-teal-500/10 rounded-full blur-2xl group-hover:bg-teal-500/20 transition-all"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-300 font-mono font-bold text-lg">
+                02
+              </div>
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-teal-950/60 border border-teal-800/60 text-teal-300">
+                Grant Architecture
+              </span>
+            </div>
+            
+            <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-teal-300 transition-colors">
+              Research Partnerships &amp; Grant Strategy
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+              Transforming innovative hypotheses into fully funded research pipelines. We partner with higher education, innovation clusters, and SMEs to conceptualize, author, and execute funded technical proposals (PrairiesCan, NRC-IRAP, NSERC, Mitacs). We are expanding into <strong>AgTech</strong> and sensor-data fusion to go along with our core competencies in language, AI Literacy and Adoption and education.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6 font-medium">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                End-to-end technical grant writing &amp; compliance architecture
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                AgTech Machine Learning integration: regional sensor &amp; yield prediction
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-teal-400"></span>
+                Pilot proof-of-concept design and empirical validation metrics
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-teal-300">Grant Writing</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-teal-300">AgTech AI</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-teal-300">Prairies Innovation</span>
+          </div>
+        </article>
+
+        <!-- Card 3: AI Literacy, Training & Governance -->
+        <article class="glass-card glass-card-hover rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-indigo-500/10 rounded-full blur-2xl group-hover:bg-indigo-500/20 transition-all"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 border border-indigo-500/30 flex items-center justify-center text-indigo-300 font-mono font-bold text-lg">
+                03
+              </div>
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-indigo-950/60 border border-indigo-800/60 text-indigo-300">
+                Workforce Readiness
+              </span>
+            </div>
+            
+            <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-indigo-300 transition-colors">
+              Enterprise AI Adoption &amp; Workforce Literacy
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+              Demystifying artificial intelligence for corporate leaders and front-line teams. We deliver tailored training modules that translate generative and analytical AI into secure workflow efficiencies, eliminating hype in favor of measurable ROI and safe operational stewardship.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6 font-medium">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                Executive briefings on AI compliance, copyright, and risk liability
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                Hands-on employee upskilling: contextual prompting &amp; automation tooling
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-indigo-400"></span>
+                Institutional guidelines for private, on-premise AI integration
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-indigo-300">Executive Briefings</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-indigo-300">AI Upskilling</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-indigo-300">Policy Design</span>
+          </div>
+        </article>
+
+        <!-- Card 4: K-12 & STEM Education -->
+        <article class="glass-card glass-card-hover rounded-3xl p-8 relative overflow-hidden flex flex-col justify-between group">
+          <div class="absolute top-0 right-0 w-36 h-36 bg-amber-500/10 rounded-full blur-2xl group-hover:bg-amber-500/20 transition-all"></div>
+          <div>
+            <div class="flex items-center justify-between mb-6">
+              <div class="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-300 font-mono font-bold text-lg">
+                04
+              </div>
+              <span class="text-xs font-mono font-medium px-3 py-1 rounded-full bg-amber-950/60 border border-amber-800/60 text-amber-300">
+                Foundational STEM
+              </span>
+            </div>
+            
+            <h3 class="font-display text-2xl font-bold text-white mb-3 group-hover:text-amber-300 transition-colors">
+              Next-Gen K-12 &amp; STEM Education Ecosystem
+            </h3>
+            <p class="text-slate-300 text-sm leading-relaxed mb-6 font-normal">
+              High-level AI requires a fertile cognitive foundation. Under the Sadaiv umbrella, we operate high-impact community educational institutions in Lethbridge, bridging foundational literacy, cognitive conditioning, mechanical robotics, and early-childhood STEM inquiry.
+            </p>
+
+            <ul class="space-y-2.5 text-xs text-slate-300 mb-6 font-medium">
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <strong>Oxford Learning Lethbridge:</strong> Cognitive learning, reading &amp; math mastery
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <strong>Young Engineers Lethbridge:</strong> Robotics, mechanical physics &amp; algorithmic coding
+              </li>
+              <li class="flex items-center gap-2.5">
+                <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+                <strong>Upcoming STEM Preschool:</strong> Early sensory science, spatial logic &amp; inquiry play
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-6 border-t border-slate-800/80 flex flex-wrap gap-2">
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-amber-300">Oxford Learning</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-amber-300">Young Engineers</span>
+            <span class="px-2.5 py-1 text-[11px] font-mono bg-slate-900 border border-slate-700/60 rounded-lg text-amber-300">STEM Early Years</span>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section id="sister-concerns" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 border-t border-slate-900">
+      <div class="glass-card rounded-3xl p-8 md:p-12 border-slate-800">
+        <div class="text-center max-w-3xl mx-auto mb-10">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-mono mb-3">
+            Southern Alberta Community Footprint
+          </div>
+          <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mb-3">
+            Our Sister Educational Institutions
+          </h3>
+          <p class="text-slate-300 text-sm">
+            Explore the local entities shaping the next generation of engineers, thinkers, and innovators in Lethbridge. Click to toggle program details.
+          </p>
+        </div>
+
+        <!-- Entity Switcher Buttons -->
+        <div class="flex flex-wrap justify-center gap-3 mb-8">
+          <button onclick="switchEntity('oxford')" id="btn-oxford" class="entity-btn active px-5 py-2.5 rounded-xl font-semibold text-xs border transition-all flex items-center gap-2 bg-cyan-500 text-slate-950 border-cyan-400">
+            <span>Oxford Learning Lethbridge</span>
+          </button>
+          <button onclick="switchEntity('young-engineers')" id="btn-young-engineers" class="entity-btn px-5 py-2.5 rounded-xl font-semibold text-xs border transition-all flex items-center gap-2 bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700">
+            <span>Young Engineers Lethbridge</span>
+          </button>
+          <button onclick="switchEntity('stem-preschool')" id="btn-stem-preschool" class="entity-btn px-5 py-2.5 rounded-xl font-semibold text-xs border transition-all flex items-center gap-2 bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-700">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>STEM Rooted Preschool (Upcoming)</span>
+          </button>
+        </div>
+
+        <!-- Dynamic Entity View Box -->
+        <div id="entity-content" class="bg-slate-950/80 rounded-2xl p-6 sm:p-8 border border-slate-800">
+          <!-- Populated by JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <section id="pedagogy" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 border-t border-slate-900">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        
+        <!-- Left Column: Biography & Narrative -->
+        <div class="lg:col-span-7">
+          <div class="inline-flex items-center gap-2 text-cyan-400 font-mono text-xs font-semibold uppercase tracking-wider mb-3">
+            Academic Pedagogy &bull; Leadership Dossier
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-6">
+            Grounded in rigorous computational research and human cognitive development.
+          </h2>
+          <div class="space-y-4 text-slate-300 text-sm leading-relaxed">
+            <p>
+              Sadaiv Education was founded upon the premise that technological acceleration requires foundational scientific rigor. Led by an experienced computer science researcher and educator with a specialized post-graduate background in <strong class="text-white">Artificial Intelligence, Natural Language Processing, and Computational Linguistics</strong>, our work bridges theoretical machine learning with human-centered pedagogy.
+            </p>
+            <p>
+              Our background spans international lexical assessment, linguistic consulting for recognized global organizations, curriculum design across Canadian school curricula, and post-secondary educational initiatives. We combine algorithmic deep learning with an acute awareness of cultural context, script preservation, and responsible implementation.
+            </p>
+            <p class="text-slate-400 italic">
+              "We believe that AI literacy should not merely be a privilege of tech hubs, but an accessible, disciplined reality for regional economies, varied linguistic cultures, and young inquisitive minds."
+            </p>
+          </div>
+
+          <!-- Credential Badges -->
+          <div class="mt-8 flex flex-wrap gap-3">
+            <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"/></svg>
+              <span>Graduate AI &amp; Computing Credentials</span>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-teal-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
+              <span>Computational Linguistics &amp; Gurmukhi Expert</span>
+            </div>
+            <div class="px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 flex items-center gap-2">
+              <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+              <span>Regional STEM Director &bull; Lethbridge, AB</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Interactive Research Matrix -->
+        <div class="lg:col-span-5">
+          <div class="glass-card rounded-3xl p-6 sm:p-8 border-slate-800">
+            <h4 class="font-display font-bold text-lg text-white mb-4 flex items-center justify-between">
+              <span>Research Focus Matrices</span>
+              <span class="text-xs font-mono text-cyan-400">R&amp;D Pipeline</span>
+            </h4>
+            
+            <div class="space-y-4">
+              <!-- Matrix Item 1 -->
+              <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-bold text-white">Gurmukhi / Punjabi NLP Engine</span>
+                  <span class="text-[11px] font-mono text-cyan-400">Active R&amp;D</span>
+                </div>
+                <p class="text-xs text-slate-400">Tokenization, subword segmentation, and benchmark validation against morphological shifts.</p>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                  <div class="bg-cyan-400 h-full rounded-full" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <!-- Matrix Item 2 -->
+              <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-bold text-white">AgTech Machine Learning Proposals</span>
+                  <span class="text-[11px] font-mono text-teal-400">Grant Formulation</span>
+                </div>
+                <p class="text-xs text-slate-400">Regional crop stress indicators, yield analysis algorithms, and sensor telemetry pipeline.</p>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                  <div class="bg-teal-400 h-full rounded-full" style="width: 70%"></div>
+                </div>
+              </div>
+
+              <!-- Matrix Item 3 -->
+              <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-bold text-white">Corporate AI Literacy Toolkits</span>
+                  <span class="text-[11px] font-mono text-indigo-400">Deployment Phase</span>
+                </div>
+                <p class="text-xs text-slate-400">Custom enterprise workshop curricula, privacy guardrails, and automated agent workflows.</p>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                  <div class="bg-indigo-400 h-full rounded-full" style="width: 92%"></div>
+                </div>
+              </div>
+
+              <!-- Matrix Item 4 -->
+              <div class="p-4 rounded-xl bg-slate-950/60 border border-slate-800/80">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs font-bold text-white">STEM Early Inquiry Curriculum</span>
+                  <span class="text-[11px] font-mono text-amber-400">Preschool Launch</span>
+                </div>
+                <p class="text-xs text-slate-400">Hands-on tactile robotics, physical principles, and algorithmic play for early learners.</p>
+                <div class="w-full bg-slate-800 h-1.5 rounded-full mt-3 overflow-hidden">
+                  <div class="bg-amber-400 h-full rounded-full" style="width: 65%"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="booking" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 border-t border-slate-900">
+      
+      <div class="text-center max-w-2xl mx-auto mb-12">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs font-mono mb-3">
+          Direct Access Pipeline
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white tracking-tight mb-3">
+          Initiate an R&amp;D Consultation
+        </h2>
+        <p class="text-slate-400 text-sm">
+          While our complete digital portal prepares for release, our consultation intake is actively processing new research, grant writing, and enterprise training partnerships.
+        </p>
+      </div>
+
+      <!-- Main Widget Box with Tabs -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border-slate-800 shadow-2xl relative">
+        
+        <!-- Toggle Tabs -->
+        <div class="flex border-b border-slate-800 pb-4 mb-8">
+          <button onclick="switchContactTab('schedule')" id="tab-schedule-btn" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-cyan-400 text-white flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+            <span>Book Discovery Call</span>
+          </button>
+          <button onclick="switchContactTab('message')" id="tab-message-btn" class="flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+            <span>Direct Project Inquiry</span>
+          </button>
+        </div>
+
+        <!-- TAB 1: Interactive Meeting Scheduler -->
+        <div id="tab-schedule-content" class="space-y-6">
+          <form id="booking-form" onsubmit="handleBookingSubmit(event)">
+            
+            <!-- Step 1: Track Selection -->
+            <div>
+              <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-3">1. Select Consultation Objective</label>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <label class="relative flex flex-col p-4 rounded-xl border border-slate-800 bg-slate-950/60 cursor-pointer hover:border-cyan-500/50 has-[:checked]:border-cyan-400 has-[:checked]:bg-cyan-950/20 transition">
+                  <input type="radio" name="consultation_type" value="Applied AI & NLP R&D" checked class="sr-only">
+                  <span class="text-xs font-bold text-white mb-1">Applied AI &amp; NLP R&amp;D</span>
+                  <span class="text-[11px] text-slate-400">Low-resource scripts, language models &amp; SLM architecture</span>
+                </label>
+                <label class="relative flex flex-col p-4 rounded-xl border border-slate-800 bg-slate-950/60 cursor-pointer hover:border-cyan-500/50 has-[:checked]:border-cyan-400 has-[:checked]:bg-cyan-950/20 transition">
+                  <input type="radio" name="consultation_type" value="Research & Grant Writing" class="sr-only">
+                  <span class="text-xs font-bold text-white mb-1">Grant Formulation</span>
+                  <span class="text-[11px] text-slate-400">PrairiesCan, federal funding &amp; AgTech pilot validation</span>
+                </label>
+                <label class="relative flex flex-col p-4 rounded-xl border border-slate-800 bg-slate-950/60 cursor-pointer hover:border-cyan-500/50 has-[:checked]:border-cyan-400 has-[:checked]:bg-cyan-950/20 transition">
+                  <input type="radio" name="consultation_type" value="AI Literacy & Corporate Upskilling" class="sr-only">
+                  <span class="text-xs font-bold text-white mb-1">Workforce AI Training</span>
+                  <span class="text-[11px] text-slate-400">Executive literacy, employee upskilling &amp; governance</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Step 2: Date & Time Picker Simulation -->
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">2. Target Date</label>
+                <input type="date" id="booking-date" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+              </div>
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Preferred Window (Mountain Time)</label>
+                <select id="booking-time" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+                  <option value="09:30 AM MDT">09:30 AM MDT (Morning)</option>
+                  <option value="11:00 AM MDT">11:00 AM MDT (Mid-day)</option>
+                  <option value="01:30 PM MDT">01:30 PM MDT (Afternoon)</option>
+                  <option value="03:30 PM MDT">03:30 PM MDT (Late Afternoon)</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 3: Contact Details -->
+            <div class="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Your Name</label>
+                <input type="text" id="booking-name" placeholder="Dr. Jane Smith or Alex Doe" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+              </div>
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Corporate / Institutional Email</label>
+                <input type="email" id="booking-email" placeholder="contact@organization.ca" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+              </div>
+            </div>
+
+            <div class="pt-4">
+              <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Brief Context or Objective (Optional)</label>
+              <textarea id="booking-notes" rows="2" placeholder="Brief outline of research, grant objective, or organizational training needs..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400"></textarea>
+            </div>
+
+            <button type="submit" class="mt-6 w-full py-4 rounded-xl bg-gradient-to-r from-cyan-500 to-teal-400 hover:from-cyan-400 hover:to-teal-300 text-slate-950 font-bold text-sm shadow-lg shadow-cyan-500/25 transition">
+              Confirm Consultation Request &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- TAB 2: Direct Message / Project Inquiry -->
+        <div id="tab-message-content" class="hidden space-y-6">
+          <form id="inquiry-form" onsubmit="handleInquirySubmit(event)">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Name</label>
+                <input type="text" id="msg-name" placeholder="Full Name" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+              </div>
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Organization / Affiliation</label>
+                <input type="text" id="msg-org" placeholder="Company, University or Institute" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Email</label>
+                <input type="email" id="msg-email" placeholder="name@domain.ca" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+              </div>
+              <div>
+                <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Inquiry Type</label>
+                <select id="msg-category" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400">
+                  <option value="Applied NLP Research">Applied NLP / Gurmukhi Project</option>
+                  <option value="Grant Partnership">Research Grant &amp; AgTech Partnership</option>
+                  <option value="AI Literacy Workshop">Workforce Training &amp; Upskilling</option>
+                  <option value="STEM / Sister Concerns">K-12 / Oxford Learning / Young Engineers</option>
+                  <option value="General Executive Inquiry">General Executive Inquiry</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-mono font-medium text-slate-300 uppercase tracking-wider mb-2">Detailed Message</label>
+              <textarea id="msg-body" rows="4" required placeholder="Please describe your timeline, scope, or questions..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:outline-none focus:border-cyan-400"></textarea>
+            </div>
+
+            <button type="submit" class="w-full py-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-cyan-300 border border-cyan-500/40 font-bold text-sm transition">
+              Transmit Project Inquiry &rarr;
+            </button>
+          </form>
+        </div>
+
+        <!-- Success Feedback Modal / Card Replacement (Hidden by default) -->
+        <div id="submission-result" class="hidden text-center py-10">
+          <div class="w-16 h-16 rounded-full bg-cyan-500/20 border border-cyan-400 text-cyan-300 mx-auto flex items-center justify-center mb-4">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+          </div>
+          <h4 class="font-display text-2xl font-bold text-white mb-2" id="result-title">Intake Processed</h4>
+          <p class="text-sm text-slate-300 max-w-md mx-auto mb-6" id="result-text">
+            Your request has been received by the executive office at Sadaiv Education. We will review your materials and contact you within 24 business hours.
+          </p>
+          <div class="p-4 rounded-xl bg-slate-950 border border-slate-800 max-w-md mx-auto text-left font-mono text-xs text-slate-400 space-y-1" id="result-details">
+            <!-- Populated via JS -->
+          </div>
+          <button onclick="resetIntakeWidget()" class="mt-6 px-6 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-xs font-medium text-slate-300 hover:text-white transition">
+            Book Another Consultation
+          </button>
+        </div>
+
+        <!-- Direct Direct Email Reference -->
+        <div class="mt-8 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-3">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>Direct Lead Inquiries: <a href="mailto:info@sadaiv.ca" class="text-cyan-300 font-medium hover:underline font-mono">info@sadaiv.ca</a></span>
+          </div>
+          <div class="text-slate-500 font-mono">
+            Location: Lethbridge, Alberta, Canada
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="relative z-10 border-t border-slate-900 bg-slate-950 pt-12 pb-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
+        <div class="md:col-span-2">
+          <div class="flex items-center gap-2.5 mb-3">
+            <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-cyan-400 to-indigo-600 flex items-center justify-center font-bold text-slate-950 text-xs font-display">
+              S
+            </div>
+            <span class="font-display font-bold text-base tracking-tight text-white">Sadaiv Education Inc.</span>
+          </div>
+          <p class="text-xs text-slate-400 max-w-sm leading-relaxed mb-4">
+            Pioneering applied machine learning research, computational linguistics for under-resourced scripts, and cognitive STEM learning architectures in Western Canada.
+          </p>
+          <div class="text-[11px] font-mono text-slate-500 space-y-1">
+            <p>&bull; Corporate Registrar Domain: <span class="text-cyan-400">sadaiv.ca</span></p>
+            <p>&bull; Global Forwarding: <span class="text-slate-400">sadaiv.com</span> &rarr; HTTP 301 Permanent</p>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-mono uppercase tracking-wider text-slate-200 font-semibold mb-3">Focus Tracks</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#initiatives" class="hover:text-cyan-300 transition">Applied NLP &amp; Gurmukhi</a></li>
+            <li><a href="#initiatives" class="hover:text-cyan-300 transition">Grant Writing (PrairiesCan / IRAP)</a></li>
+            <li><a href="#initiatives" class="hover:text-cyan-300 transition">Corporate AI Literacy</a></li>
+            <li><a href="#initiatives" class="hover:text-cyan-300 transition">AgTech AI Systems</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-mono uppercase tracking-wider text-slate-200 font-semibold mb-3">Sister Entities</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#sister-concerns" onclick="switchEntity('oxford')" class="hover:text-amber-300 transition">Oxford Learning Lethbridge</a></li>
+            <li><a href="#sister-concerns" onclick="switchEntity('young-engineers')" class="hover:text-amber-300 transition">Young Engineers Lethbridge</a></li>
+            <li><a href="#sister-concerns" onclick="switchEntity('stem-preschool')" class="hover:text-amber-300 transition">STEM Rooted Preschool</a></li>
+            <li><span class="text-slate-500 text-[11px]">Lethbridge, AB, T1K / T1J</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-slate-900/80 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+        <p>&copy; 2026 Sadaiv Education Inc. All research rights reserved.</p>
+        <p class="flex items-center gap-4">
+          <span>Official Interim Teaser</span>
+          <span class="text-slate-700">&bull;</span>
+          <a href="mailto:info@sadaiv.ca" class="hover:text-cyan-400">Security &amp; Inquiries</a>
+        </p>
+      </div>
+
+    </div>
+  </footer>
+
+  <div id="revamp-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card max-w-lg w-full rounded-3xl p-6 sm:p-8 border-slate-800 shadow-2xl relative animate-float-slow">
+      <button onclick="toggleRevampModal(false)" class="absolute top-5 right-5 text-slate-400 hover:text-white text-lg font-mono">
+        ✕
+      </button>
+      
+      <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-950 border border-cyan-500/40 text-cyan-300 text-xs font-mono mb-4">
+        <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+        Digital Architecture Bulletin
+      </div>
+      
+      <h3 class="font-display text-2xl font-bold text-white mb-3">
+        The Full Sadaiv Platform is Under Active Development
+      </h3>
+      
+      <p class="text-xs text-slate-300 leading-relaxed mb-4">
+        We are unifying our applied machine learning research portfolios, low-resource NLP toolkits, grant partnership logs, and sister education facilities under a single high-performance platform on <strong>sadaiv.ca</strong>.
+      </p>
+
+      <div class="space-y-2.5 bg-slate-950/80 rounded-2xl p-4 border border-slate-800 text-xs font-mono text-slate-300 mb-6">
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Domain Alias</span>
+          <span class="text-cyan-300 font-semibold">sadaiv.com (Forwarded)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Canonical Origin</span>
+          <span class="text-emerald-400 font-semibold">sadaiv.ca (Primary)</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="text-slate-400">Current Phase</span>
+          <span class="text-amber-400 font-semibold">Executive Interim Intake</span>
+        </div>
+      </div>
+
+      <button onclick="toggleRevampModal(false)" class="w-full py-3 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition">
+        Return to Preview
+      </button>
+    </div>
+  </div>
+
+  <script>
+    // Sister Concerns Database Content
+    const entityData = {
+      oxford: {
+        title: "Oxford Learning Lethbridge",
+        tag: "Cognitive Skill Building & Academic Tutoring",
+        description: "Focusing on the science of cognitive learning, Oxford Learning Lethbridge goes beyond rote memorization. We develop customized programs for K-12 students in critical reading comprehension, mathematical fluency, study habits, and post-secondary university entrance readiness.",
+        points: [
+          "Personalized Dynamic Assessment (R-OPAL) for diagnostic precision",
+          "Cognitive skill enhancement: focus, visualization, and logical retention",
+          "Comprehensive support across Elementary, Middle, and High School curricula"
+        ],
+        badgeColor: "cyan",
+        contactText: "Contact Oxford Lethbridge Center &bull; (403) 381-8077"
+      },
+      'young-engineers': {
+        title: "Young Engineers Lethbridge",
+        tag: "Robotics, Structural Engineering & Applied Physics",
+        description: "An internationally recognized hands-on STEM curriculum where young builders investigate mechanical principles through motor-driven models, algorithmic thinking, and structural engineering. Students tackle real-world physical problems with motorized building components.",
+        points: [
+          "Kinetic principles, gear ratios, transmission systems, and centrifugal forces",
+          "Introduction to algorithmic logic, robotics control, and spatial problem solving",
+          "Extracurricular clubs, school workshops, and high-impact STEM camps"
+        ],
+        badgeColor: "teal",
+        contactText: "Programs active across Southern Alberta schools and dedicated centers."
+      },
+      'stem-preschool': {
+        title: "STEM-Rooted Early Learning Lab (Upcoming)",
+        tag: "Inquiry-Based Early Childhood Sciences",
+        description: "Launching soon in Lethbridge: an innovative, early-years learning environment that harnesses young children's natural curiosity through hands-on tactile discovery, sensory physics, pattern exploration, and foundational spatial logic.",
+        points: [
+          "Experiential science labs tailored for ages 3 to 5",
+          "Foundations of mathematical reasoning through physical play and geometry",
+          "Cultivating high-resilience inquiry, problem-solving, and communicative confidence"
+        ],
+        badgeColor: "amber",
+        contactText: "Waitlist announcements and facility registration opens late 2026."
+      }
+    };
+
+    // Switch Sister Concerns Entity View
+    function switchEntity(key) {
+      const data = entityData[key];
+      if (!data) return;
+
+      // Update button styling
+      document.querySelectorAll('.entity-btn').forEach(btn => {
+        btn.classList.remove('bg-cyan-500', 'text-slate-950', 'border-cyan-400');
+        btn.classList.add('bg-slate-900', 'text-slate-300', 'border-slate-800');
+      });
+      const activeBtn = document.getElementById(`btn-${key}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-slate-900', 'text-slate-300', 'border-slate-800');
+        activeBtn.classList.add('bg-cyan-500', 'text-slate-950', 'border-cyan-400');
+      }
+
+      // Render content
+      const container = document.getElementById('entity-content');
+      container.innerHTML = `
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-4">
+          <div>
+            <h4 class="font-display text-xl font-bold text-white">${data.title}</h4>
+            <p class="text-xs font-mono text-cyan-400 mt-0.5">${data.tag}</p>
+          </div>
+          <span class="text-xs font-mono px-3 py-1 bg-slate-900 border border-slate-800 rounded-lg text-slate-400">
+            Sadaiv Ecosystem
+          </span>
+        </div>
+        <p class="text-sm text-slate-300 leading-relaxed mb-6">${data.description}</p>
+        <div class="space-y-2 mb-6">
+          ${data.points.map(pt => `
+            <div class="flex items-start gap-2 text-xs text-slate-300">
+              <span class="text-cyan-400 font-bold mt-0.5">&bull;</span>
+              <span>${pt}</span>
+            </div>
+          `).join('')}
+        </div>
+        <div class="p-3.5 rounded-xl bg-slate-900/90 border border-slate-800 text-xs text-slate-400 flex items-center justify-between">
+          <span>${data.contactText}</span>
+          <a href="#booking" class="text-cyan-400 font-semibold hover:underline">Connect With Division &rarr;</a>
+        </div>
+      `;
+    }
+
+    // Switch Booking/Inquiry Tab
+    function switchContactTab(tab) {
+      const schedBtn = document.getElementById('tab-schedule-btn');
+      const msgBtn = document.getElementById('tab-message-btn');
+      const schedContent = document.getElementById('tab-schedule-content');
+      const msgContent = document.getElementById('tab-message-content');
+      const resultBox = document.getElementById('submission-result');
+
+      resultBox.classList.add('hidden');
+
+      if (tab === 'schedule') {
+        schedBtn.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-cyan-400 text-white flex items-center justify-center gap-2 transition";
+        msgBtn.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 transition";
+        schedContent.classList.remove('hidden');
+        msgContent.classList.add('hidden');
+      } else {
+        msgBtn.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-cyan-400 text-white flex items-center justify-center gap-2 transition";
+        schedBtn.className = "flex-1 pb-3 text-sm font-semibold border-b-2 border-transparent text-slate-400 hover:text-slate-200 flex items-center justify-center gap-2 transition";
+        msgContent.classList.remove('hidden');
+        schedContent.classList.add('hidden');
+      }
+    }
+
+    // Booking Submission Handler
+    function handleBookingSubmit(e) {
+      e.preventDefault();
+      
+      const type = document.querySelector('input[name="consultation_type"]:checked')?.value || 'AI & NLP Consultation';
+      const date = document.getElementById('booking-date').value;
+      const time = document.getElementById('booking-time').value;
+      const name = document.getElementById('booking-name').value;
+      const email = document.getElementById('booking-email').value;
+
+      document.getElementById('tab-schedule-content').classList.add('hidden');
+      const resultBox = document.getElementById('submission-result');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('result-title').textContent = "Consultation Scheduled";
+      document.getElementById('result-text').textContent = `Thank you, ${name}. Your consultation intake has been queued for calendar synchronization.`;
+
+      document.getElementById('result-details').innerHTML = `
+        <div><strong class="text-slate-300">Track:</strong> ${type}</div>
+        <div><strong class="text-slate-300">Proposed Slot:</strong> ${date} at ${time}</div>
+        <div><strong class="text-slate-300">Attendee:</strong> ${email}</div>
+        <div><strong class="text-slate-300">Confirmation ID:</strong> SDV-${Math.floor(100000 + Math.random() * 900000)}</div>
+        <div class="text-cyan-400 pt-1">An executive invite will be dispatched to your inbox shortly.</div>
+      `;
+    }
+
+    // Direct Message Submission Handler
+    function handleInquirySubmit(e) {
+      e.preventDefault();
+      const name = document.getElementById('msg-name').value;
+      const org = document.getElementById('msg-org').value || 'Independent';
+      const category = document.getElementById('msg-category').value;
+      const email = document.getElementById('msg-email').value;
+
+      document.getElementById('tab-message-content').classList.add('hidden');
+      const resultBox = document.getElementById('submission-result');
+      resultBox.classList.remove('hidden');
+
+      document.getElementById('result-title').textContent = "Inquiry Transmitted";
+      document.getElementById('result-text').textContent = `Thank you, ${name}. Your message regarding ${category} has been received by our Lethbridge lead office.`;
+
+      document.getElementById('result-details').innerHTML = `
+        <div><strong class="text-slate-300">Sender:</strong> ${name} (${org})</div>
+        <div><strong class="text-slate-300">Contact:</strong> ${email}</div>
+        <div><strong class="text-slate-300">Category:</strong> ${category}</div>
+        <div><strong class="text-slate-300">Routing Status:</strong> Forwarded to info@sadaiv.ca executive queue</div>
+      `;
+    }
+
+    // Reset Intake Widget
+    function resetIntakeWidget() {
+      document.getElementById('submission-result').classList.add('hidden');
+      document.getElementById('booking-form').reset();
+      document.getElementById('inquiry-form').reset();
+      switchContactTab('schedule');
+    }
+
+    // Toggle Modal
+    function toggleRevampModal(show) {
+      const modal = document.getElementById('revamp-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Initialize Default States on Window Load
+    window.onload = function() {
+      switchEntity('oxford');
+      
+      // Pre-set target booking date to 2 business days ahead
+      const today = new Date();
+      today.setDate(today.getDate() + 2);
+      const formattedDate = today.toISOString().split('T')[0];
+      const dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        dateInput.value = formattedDate;
+        dateInput.min = formattedDate;
+      }
+    };
+  </script>
+</body>
+</html>
